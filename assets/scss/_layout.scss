@@ -2,6 +2,14 @@
     position: absolute;
     overflow: hidden;
 
+    @media print {
+        position: static;
+        overflow: visible;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+
     &__left {
         float: left;
         width: $width-left-col;
@@ -18,6 +26,15 @@
                 color: darken($color-light, 10%);
             }
         }
+
+        @media print {
+            order: 1;
+            float: none;
+            flex: 0 0 $width-left-col;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+        }
     }
 
     &__right {
@@ -31,16 +48,36 @@
         right: 1rem;
 
         @include shadow(0.5);
+
+        @media print {
+            order: 2;
+            position: static;
+            float: none;
+            flex: 0 0 $width-right-col;
+            height: auto;
+            padding: 2rem 3rem;
+        }
     }
 
     &__swapped {
         &__left {
             float: right;
+
+            @media print {
+                order: 2;
+                float: none;
+            }
         }
 
         &__right {
             float: left;
             left: 1rem;
+
+            @media print {
+                order: 1;
+                float: none;
+                left: auto;
+            }
         }
     }
 }

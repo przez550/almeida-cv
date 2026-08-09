@@ -27,8 +27,12 @@ html {
         @include hz-center;
     }
     @media print {
+        position: static;
         margin: 0;
-        height: paper_height($page-width) * $pages;
+        overflow: visible;
+        height: auto;
+        min-height: paper_height($page-width);
+        break-inside: avoid;
     }
 }
 
