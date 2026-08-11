@@ -27,14 +27,27 @@ html {
         @include hz-center;
     }
     @media print {
-        position: static;
-        margin: 0;
-        overflow: visible;
-        height: auto;
-        min-height: paper_height($page-width);
-        break-inside: avoid;
-    }
-}
+        @page {
+            margin: 0;
+            size: A4;
+        }
+
+        * {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            color-adjust: exact;
+        }
+
+        body {
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            page-break-after: avoid;
+        }
+}}
 
 body {
     box-sizing: border-box;
