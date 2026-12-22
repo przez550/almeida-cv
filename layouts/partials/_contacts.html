@@ -6,6 +6,11 @@
             <i class="{{ .Icon }}"></i><span>{{ .Info | safeHTML }}</span>
         </li>
         {{ end }}
+        {{ with .BasicInfo.DateOfBirth }}
+        <li class="contact__item">
+            <i class="fas fa-birthday-cake"></i><span>{{ i18n "dateOfBirth" }}: {{ . }}</span>
+        </li>
+        {{ end }}
     </ul>
 </div>
 {{ end }}

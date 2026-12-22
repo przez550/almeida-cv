@@ -1,6 +1,9 @@
 [profile]
 other = "Profil"
 
+[dateOfBirth]
+other = "Data urodzenia"
+
 [experience]
 other = "Doświadczenie"
 
@@ -17,7 +20,7 @@ other = "Umiejętności"
 other = "Języki"
 
 [diplomas]
-other = "Certyfikaty"
+other = "Kursy i szkolenia"
 
 [interests]
 other = "Zainteresowania"
